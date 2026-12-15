@@ -44,8 +44,11 @@
                       :id="`diameter-${index}`"
                       type="number"
                       class="form-control"
+                      min="1"
+                      step="0.5"
                       :value="pan.diameter"
                       @input="input(index, 'diameter', parseFloat($event.target.value))"
+                      @change="showStored(index, 'diameter', $event.target)"
                     />
                     <span class="input-group-text">cm</span>
                   </div>
@@ -61,8 +64,11 @@
                       :id="`height-${index}`"
                       type="number"
                       class="form-control"
+                      min="1"
+                      step="0.5"
                       :value="pan.height"
                       @input="input(index, 'height', parseFloat($event.target.value))"
+                      @change="showStored(index, 'height', $event.target)"
                     />
                     <span class="input-group-text">cm</span>
                   </div>
@@ -122,6 +128,11 @@ function remove(index) {
 
 function input(index, key, value) {
   pansStore.update({ index, key, value })
+}
+
+// The store ignores an empty or invalid size; when the field is left, show the size that is used.
+function showStored(index, key, field) {
+  field.value = pansStore.pans[index][key]
 }
 
 function reset() {
