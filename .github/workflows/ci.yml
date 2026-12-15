@@ -28,4 +28,5 @@ jobs:
       # Install scripts are disabled in .npmrc.
       - run: npm ci
       - run: npm run check
+      - run: npm test
       - run: npm run build
