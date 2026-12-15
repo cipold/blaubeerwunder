@@ -7,9 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "run-s lint:*",
-    "lint:oxlint": "oxlint . --fix",
-    "lint:eslint": "eslint . --fix --cache",
+    "lint": "oxlint . --fix && eslint . --fix --cache",
     "format": "prettier --write --experimental-cli src/",
     "check": "oxlint . --deny-warnings && eslint . --max-warnings 0 && prettier --check --experimental-cli src/"
   },
@@ -29,7 +27,6 @@
     "eslint-plugin-oxlint": "~1.97.0",
     "eslint-plugin-vue": "~10.13.0",
     "globals": "^17.15.0",
-    "npm-run-all2": "^8.0.4",
     "oxlint": "~1.97.0",
     "prettier": "3.10.2",
     "sass": "^1.109.0",
