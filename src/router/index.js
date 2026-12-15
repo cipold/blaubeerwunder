@@ -15,7 +15,15 @@ const router = createRouter({
     { path: '/shopping-list', component: ShoppingListView },
     { path: '/preparation', component: PreparationView },
     { path: '/info', component: InfoView },
+    // Unknown addresses (old links, typos) lead to the start page instead of an empty page.
+    { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
+  // A new page starts at the top; back and forward restore the previous position. Instant, because
+  // Bootstrap sets smooth scrolling for the whole page.
+  scrollBehavior: (to, from, savedPosition) => ({
+    ...(savedPosition ?? { top: 0 }),
+    behavior: 'instant',
+  }),
 })
 
 export default router
