@@ -88,7 +88,7 @@ nav {
     font-weight: bold;
     color: var(--medium);
 
-    &.RouterLink-exact-active {
+    &.router-link-exact-active {
       color: var(--primary);
     }
   }
