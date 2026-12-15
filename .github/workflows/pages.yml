@@ -15,6 +15,9 @@ concurrency:
 
 jobs:
   build:
+    # Only main may deploy (the github-pages environment rejects other branches); a manual run from
+    # another branch would otherwise replace a pending deployment of main.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -23,12 +26,15 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
+          node-version-file: .node-version
           cache: npm
       - id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       # Install scripts are disabled in .npmrc.
       - run: npm ci
+      # This workflow runs in parallel to CI; check again so a red main is never deployed.
+      - run: npm run check
+      - run: npm test
       # The site is served below the repository name, e.g. /blaubeerwunder/.
       - run: npm run build -- --base="$BASE_PATH/"
         env:
