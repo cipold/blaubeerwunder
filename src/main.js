@@ -6,8 +6,9 @@ import router from './router'
 import ContentDivider from '@/components/ContentDivider.vue'
 import PageIntro from '@/components/PageIntro.vue'
 
-import 'bootstrap/dist/css/bootstrap.min.css'
-import 'bootstrap'
+// Bootstrap's CSS is compiled in app.scss with our colors. Of its JavaScript, only the collapse
+// plugin is used (data-bs-toggle="collapse").
+import 'bootstrap/js/dist/collapse'
 import './app.scss'
 
 const app = createApp(App)
