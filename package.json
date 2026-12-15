@@ -10,7 +10,8 @@
     "lint": "run-s lint:*",
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache",
-    "format": "prettier --write --experimental-cli src/"
+    "format": "prettier --write --experimental-cli src/",
+    "check": "oxlint . --deny-warnings && eslint . --max-warnings 0 && prettier --check --experimental-cli src/"
   },
   "dependencies": {
     "@vue/devtools-api": "^8.2.1",
@@ -18,24 +19,24 @@
     "bootstrap-icons": "^1.13.2",
     "pinia": "^4.1.0",
     "vue": "^3.5.47",
-    "vue-router": "^5.7.1"
+    "vue-router": "^5.6.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@vitejs/plugin-vue": "^6.1.1",
-    "eslint": "^10.17.0",
+    "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.2.0",
-    "eslint-plugin-oxlint": "~1.98.0",
+    "eslint-plugin-oxlint": "~1.97.0",
     "eslint-plugin-vue": "~10.13.0",
     "globals": "^17.15.0",
     "npm-run-all2": "^8.0.4",
-    "oxlint": "~1.98.0",
-    "prettier": "3.10.3",
+    "oxlint": "~1.97.0",
+    "prettier": "3.10.2",
     "sass": "^1.109.0",
-    "vite": "^8.4.4",
+    "vite": "^8.4.2",
     "vite-plugin-vue-devtools": "^8.2.1"
   },
   "engines": {
-    "node": "^20.19.0 || >=22.12.0"
+    "node": "^22.18.0 || >=24.11.0"
   }
 }

@@ -18,6 +18,9 @@ updates:
       development:
         dependency-type: development
         update-types: [minor, patch]
+        # A Prettier update can change formatting and fail CI; keep it in its own PR
+        # so it does not hold back the other development updates.
+        exclude-patterns: [prettier]
 
   - package-ecosystem: github-actions
     directory: /
