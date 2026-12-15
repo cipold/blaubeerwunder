@@ -11,13 +11,20 @@ const newPan = {
 
 const sizeKeys = ['diameter', 'height']
 
-const isValidSize = (value) => Number.isFinite(value) && value > 0
+// Plausible pan sizes in cm. Also rejects mistyped values, e.g. "22,5" read as 225 in an English locale.
+export const minSize = 1
+export const maxSize = 100
 
-// Sizes saved before they were validated may be null (from NaN) or 0.
+const isValidSize = (value) => Number.isFinite(value) && value >= minSize && value <= maxSize
+
+// The first version saved edited sizes as strings ("22"); sizes saved before they were validated may be
+// null (from NaN) or 0.
+const repairSize = (value, fallback) => (isValidSize(Number(value)) ? Number(value) : fallback)
+
 const repair = (pan) => ({
   ...pan,
-  diameter: isValidSize(pan.diameter) ? pan.diameter : newPan.diameter,
-  height: isValidSize(pan.height) ? pan.height : newPan.height,
+  diameter: repairSize(pan.diameter, newPan.diameter),
+  height: repairSize(pan.height, newPan.height),
 })
 
 const defaultPans = [
