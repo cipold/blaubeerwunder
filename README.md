@@ -19,3 +19,12 @@ The look of the app is mainly defined by the great icons of the
 [Restaurant 3 Collection at SVG Repo](https://www.svgrepo.com/collection/restaurant-3/), the font
 [Send Flowers](https://fonts.google.com/specimen/Send+Flowers) and
 the [wave pattern in the background](https://projects.verou.me/css3patterns/#waves).
+
+## License
+
+The code is licensed under the [MIT License](LICENSE). Third-party assets keep their own licenses:
+
+- The font Send Flowers in `src/assets/fonts/` is licensed under the [SIL Open Font License 1.1](src/assets/fonts/OFL.txt).
+- The icons in `src/assets/icons/` are from the
+  [Restaurant 3 Collection at SVG Repo](https://www.svgrepo.com/collection/restaurant-3/) under the
+  [SVG Repo License](https://www.svgrepo.com/page/licensing/#SVG%20Repo).
