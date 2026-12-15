@@ -1,0 +1,33 @@
+# Dependabot version updates. Security updates are enabled in the repository settings
+# and are not delayed by the cooldown.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Wait a week before proposing a new release, so a compromised or broken
+    # release is usually caught and pulled before it reaches us.
+    cooldown:
+      default-days: 7
+    groups:
+      # Minor and patch updates in one PR per dependency type; majors get their own PRs.
+      production:
+        dependency-type: production
+        update-types: [minor, patch]
+      development:
+        dependency-type: development
+        update-types: [minor, patch]
+        # A Prettier update can change formatting and fail CI; keep it in its own PR
+        # so it does not hold back the other development updates.
+        exclude-patterns: [prettier]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ['*']
