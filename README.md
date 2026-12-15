@@ -6,8 +6,8 @@ birthdays of our kids.
 It is meant as an overkill solution to help adapt the original recipe for the pans that are going to be used and give
 step-by-step instructions including the correct number of ingredients.
 
-After building the frontend-only web app, it can be deployed on a static web server. A live version is hosted
-here: https://blaubeerwunder.cipold.de
+After building the frontend-only web app, it can be deployed on a static web server. A live version is hosted on
+GitHub Pages and deployed automatically from `main`: https://cipold.github.io/blaubeerwunder/
 
 ## Tools, resources and technologies
 
