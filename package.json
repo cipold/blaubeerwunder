@@ -8,8 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "oxlint . --fix && eslint . --fix --cache",
-    "format": "prettier --write --experimental-cli src/",
-    "check": "oxlint . --deny-warnings && eslint . --max-warnings 0 && prettier --check --experimental-cli src/",
+    "format": "prettier --write --experimental-cli .",
+    "check": "oxlint . --deny-warnings && eslint . --max-warnings 0 && prettier --check --experimental-cli .",
     "test": "vitest run"
   },
   "dependencies": {
