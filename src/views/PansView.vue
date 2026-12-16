@@ -44,7 +44,8 @@
                       :id="`diameter-${index}`"
                       type="number"
                       class="form-control"
-                      min="1"
+                      :min="minSize"
+                      :max="maxSize"
                       step="0.5"
                       :value="pan.diameter"
                       @input="input(index, 'diameter', parseFloat($event.target.value))"
@@ -64,7 +65,8 @@
                       :id="`height-${index}`"
                       type="number"
                       class="form-control"
-                      min="1"
+                      :min="minSize"
+                      :max="maxSize"
                       step="0.5"
                       :value="pan.height"
                       @input="input(index, 'height', parseFloat($event.target.value))"
@@ -111,7 +113,7 @@
 
 <script setup>
 import { computed } from 'vue'
-import { usePansStore } from '@/stores/pans'
+import { maxSize, minSize, usePansStore } from '@/stores/pans'
 import PanLine from '@/components/PanLine.vue'
 import panIcon from '@/assets/icons/pan.svg'
 
